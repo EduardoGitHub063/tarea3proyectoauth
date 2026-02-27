@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard</title>
+    <style>
+        body { font-family: Arial; max-width: 600px; margin: 50px auto; padding: 20px; }
+        .success { color: green; padding: 10px; background: #eeffee; margin-bottom: 15px; }
+        .info { background: #f8f9fa; padding: 20px; border-radius: 5px; }
+        .logout { background: #dc3545; color: white; padding: 10px 20px; text-decoration: none; display: inline-block; margin-top: 20px; }
+    </style>
+</head>
+<body>
+    <h1>Dashboard</h1>
+    
+    <% if (messages.success) { %>
+        <div class="success"><%= messages.success %></div>
+    <% } %>
+    
+    <div class="info">
+        <h2>Bienvenido!</h2>
+        <p><strong>Email:</strong> <%= user.email %></p>
+        <p><strong>Verificado:</strong> <%= user.verificado ? 'Sí' : 'No' %></p>
+        <% if (!user.verificado) { %>
+            <p style="color: orange;">Por favor verifica tu email para acceder a todas las funciones</p>
+        <% } %>
+    </div>
+    
+    <a href="/logout" class="logout">Cerrar Sesión</a>
+</body>
+</html>
